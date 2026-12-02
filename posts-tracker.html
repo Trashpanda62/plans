@@ -95,7 +95,7 @@ const sites=[
  {name:"Testers Community",kind:"games",note:"Tester swap app",items:["Mashimals tester listing","Feedback on another developer's game","Feedback on a second developer's game"]},
  {name:"Google Play",kind:"games",note:"Closed testing",items:["Mashimals build 2308","Pocket Squadron app and version 3.8.0"]},
  {name:"Roblox",kind:"games",note:"Game updates and store art",items:["Playground Rules update v33","Click Power update v6","Playground Rules: new icon and 2 new thumbnails","Click Power: new icon and 2 new thumbnails"]},
- {name:"Pocket Squadron website",kind:"games",note:"pocket-squadron.retrogaming.win",items:["Site opened to the public"]}
+ {name:"Pocket Squadron website",short:"Game website",kind:"games",note:"pocket-squadron.retrogaming.win",items:["Site opened to the public"]}
 ];
 sites.forEach(s=>{s.count=s.count??s.items.length});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -134,7 +134,7 @@ try{
   const valueLabels={id:"valueLabels",afterDatasetsDraw(c){const ctx=c.ctx;ctx.save();ctx.font="600 13px "+tok("--f-body");ctx.fillStyle=tok("--fg");ctx.textBaseline="middle";
     c.getDatasetMeta(0).data.forEach((bar,i)=>ctx.fillText(sorted[i].count,bar.x+8,bar.y));ctx.restore();}};
   new Chart(document.getElementById("perSite"),{type:"bar",plugins:[valueLabels],
-   data:{labels:sorted.map(s=>s.name),datasets:[{data:sorted.map(s=>s.count),backgroundColor:sorted.map(s=>tok("--"+s.kind)),borderRadius:6,barThickness:22}]},
+   data:{labels:sorted.map(s=>s.short||s.name),datasets:[{data:sorted.map(s=>s.count),backgroundColor:sorted.map(s=>tok("--"+s.kind)),borderRadius:6,barThickness:22}]},
    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:28}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw} posts`}}},
     onClick:(e,els)=>{if(!els.length)return;const i=sites.indexOf(sorted[els[0].index]);const d=document.getElementById("site-"+i);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})},
     scales:{x:{ticks:{color:tok("--muted"),stepSize:5},grid:{color:tok("--line")},beginAtZero:true},y:{ticks:{color:tok("--fg"),font:{size:13}},grid:{display:false}}}}});
