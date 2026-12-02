@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0}</style>
+<title>Games, Books &amp; Mods Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wght@600;700;800&display=swap">
+<style>
+/* Layout: summary tiles, a posts-per-site bar chart, then one fold-open card per site. Colors mark the three kinds: games, books, mods. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --fg:#151d27; --muted:#5b6574; --line:#dce1e8; --accent:#2f62c9;
+  --games:#2f6fd6; --games-bg:#e4edfb; --books:#a0428f; --books-bg:#f6e6f2; --mods:#e0662f; --mods-bg:#fdebe2;
+  --c-new:#2a78d6; --c-upd:#eb6834; --c-fix:#1baf7a;
+  --f-head:"Archivo",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151c; --panel:#18202a; --fg:#e7ecf3; --muted:#9ba6b5; --line:#2a3442; --accent:#86aaf3;
+  --games:#79a6f4; --games-bg:#1b2a45; --books:#e08bd0; --books-bg:#3a1f37; --mods:#f59a6c; --mods-bg:#3d2519; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151c; --panel:#18202a; --fg:#e7ecf3; --muted:#9ba6b5; --line:#2a3442; --accent:#86aaf3;
+  --games:#79a6f4; --games-bg:#1b2a45; --books:#e08bd0; --books-bg:#3a1f37; --mods:#f59a6c; --mods-bg:#3d2519; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+h1,h2{font-family:var(--f-head);margin:0;text-wrap:balance}
+h1{font-size:30px;font-weight:800;letter-spacing:-0.015em}
+h2{font-size:18px;font-weight:700}
+.sub{color:var(--muted);margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile .k{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-family:var(--f-head);font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .n{font-size:12px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.d-games{background:var(--games)} .d-books{background:var(--books)} .d-mods{background:var(--mods)} .d-all{background:var(--fg)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.chart{position:relative;height:330px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sites{display:flex;flex-direction:column;gap:10px}
+details.site{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.site>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+details.site>summary::-webkit-details-marker{display:none}
+details.site>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.badge{font-family:var(--f-head);font-weight:800;font-size:18px;min-width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-variant-numeric:tabular-nums;flex:none}
+.b-games{color:var(--games);background:var(--games-bg)} .b-books{color:var(--books);background:var(--books-bg)} .b-mods{color:var(--mods);background:var(--mods-bg)}
+.sname{display:flex;flex-direction:column;min-width:0;flex:1}
+.sname b{font-weight:600}
+.sname small{color:var(--muted);font-size:13px}
+.chev{width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-right:4px;flex:none}
+details[open] .chev{transform:rotate(225deg)}
+.body{padding:0 18px 16px 76px;display:flex;flex-direction:column;gap:12px}
+.body ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.body li{margin:3px 0}
+.body li b{color:var(--fg);font-weight:500}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.t-New{color:var(--c-new);background:var(--games-bg)} .t-Update{color:var(--mods);background:var(--mods-bg)} .t-Fix{color:var(--c-fix);background:var(--books-bg)}
+.modchart{position:relative;height:230px}
+@media (max-width:560px){.body{padding-left:18px}.badge{min-width:40px;height:40px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Games, Books &amp; Mods Tracker</h1>
+    <p class="sub">What we posted online, Dec 1–2, 2026. Tap a site to see its posts.</p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="panel">
+    <h2>Posts per site</h2>
+    <div class="chart"><canvas id="perSite" role="img" aria-label="Bar chart of posts per site"></canvas></div>
+    <div class="legend"><span><i class="dot d-games"></i>Games</span><span><i class="dot d-books"></i>Books</span><span><i class="dot d-mods"></i>Mods</span></div>
+  </div>
+
+  <div class="sites" id="sites"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const KIND={games:"Games",books:"Books",mods:"Mods"};
+const mods=[["Dec 1","Dressmaker","Favorites Sort 1.0.1","Fix"],["Dec 1","Moon Sweepers","Discovery Rewards","New"],["Dec 1","Moon Sweepers","Last Tile Finder","New"],["Dec 1","Graveyard Keeper 2","Leaf Buyer","New"],["Dec 1","Dressmaker","Dye Vat","New"],["Dec 1","Dressmaker","New Clients and Story Arcs","New"],["Dec 1","Moon Sweepers","BepInEx 6 Loader 1.0.1","Update"],["Dec 1","Dressmaker","Sketchbook Rear View 1.0.3","Update"],["Dec 1","TCG","Online Orders 1.0.5","Update"],["Dec 1","TCG","Second Branch 2.1.0","Update"],["Dec 1","Moon Sweepers","Lunar Outfitter","New"],["Dec 1","Schedule I","Schedule1Plus 1.7.0","Update"],["Dec 1","Schedule I","Essentials collection","New"],["Dec 1","Graveyard Keeper 2","Graveyard Keeper 2 Plus","New"],["Dec 1","Dressmaker","Dressmaker Plus","New"],["Dec 1","Moon Sweepers","Moon Sweepers Plus, All in One","New"],["Dec 1","Dressmaker","Sketchbook Rear View 1.0.4","Update"],["Dec 1","Graveyard Keeper 2","GK2 Essentials collection","New"],["Dec 1","TCG","TCG Plus, All in One","New"],["Dec 1","Moon Sweepers","Moon Sweepers collection","New"],["Dec 1","Planet Crafter","Storage Pack","New"],["Dec 1","TCG","TCG Essentials collection","New"],["Dec 1","Planet Crafter","Storage Pack collection","New"],["Dec 1","Dressmaker","Dressmaker Plus 1.0.1","Update"],["Dec 2","Dressmaker","Dressmaker Essentials collection","New"],["Dec 2","Schedule I","Essentials collection: new shots and video","Update"],["Dec 2","Dressmaker","Page cleanup and videos on 17 pages","Update"]];
+const sites=[
+ {name:"Nexus Mods",kind:"mods",note:"Mods for 6 games",count:mods.length,mods:true},
+ {name:"Discord",kind:"games",note:"Dead Internet Studios server",items:["Rules and welcome messages","Tester sign-up message","Pocket Squadron announcement","Mashimals announcement","Playground Rules announcement","Click Power announcement","Pointer line in #pocket-squadron","Pointer line in #mashimals","Pointer line in #playground-rules"]},
+ {name:"BookBub",kind:"books",note:"Author profile and books",count:9,items:["Alec's author profile, approved and filled in","8 books added to the profile"]},
+ {name:"Kobo",kind:"books",note:"Audiobooks",items:["Fourth Man (Dec 1)","Defectors' Club (Dec 1)","Hemlock and Hex (Dec 1)","Boring Man (Dec 2)","Tyrants (Dec 2)","A Fair Hand (Dec 2)","Orchid Alibi (Dec 2)"]},
+ {name:"Spotify",kind:"books",note:"Audiobooks",items:["Fourth Man","Defectors' Club","Hemlock and Hex","Orchid Alibi, re-narrated version"]},
+ {name:"Testers Community",kind:"games",note:"Tester swap app",items:["Mashimals tester listing","Feedback on another developer's game","Feedback on a second developer's game"]},
+ {name:"Google Play",kind:"games",note:"Closed testing",items:["Mashimals build 2308","Pocket Squadron app and version 3.8.0"]},
+ {name:"Roblox",kind:"games",note:"Game updates and store art",items:["Playground Rules update v33","Click Power update v6","Playground Rules: new icon and 2 new thumbnails","Click Power: new icon and 2 new thumbnails"]},
+ {name:"Pocket Squadron website",kind:"games",note:"pocket-squadron.retrogaming.win",items:["Site opened to the public"]}
+];
+sites.forEach(s=>{s.count=s.count??s.items.length});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sum=k=>sites.filter(s=>!k||s.kind===k).reduce((a,s)=>a+s.count,0);
+const nsites=k=>sites.filter(s=>s.kind===k).length;
+
+document.getElementById("tiles").innerHTML=[
+ ["all","Total posts",sum(),`on ${sites.length} sites`],
+ ["games","Games",sum("games"),`on ${nsites("games")} sites`],
+ ["books","Books",sum("books"),`on ${nsites("books")} sites`],
+ ["mods","Mods",sum("mods"),"on Nexus Mods"]
+].map(([d,k,v,n])=>`<div class="tile"><div class="k"><i class="dot d-${d}"></i>${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
+
+document.getElementById("sites").innerHTML=sites.map((s,i)=>{
+  const body=s.mods
+    ? `<div class="modchart"><canvas id="modChart" role="img" aria-label="Mod uploads by game, split into new, update and fix"></canvas></div>
+       <div class="legend"><span><i class="dot" style="background:var(--c-new)"></i>New</span><span><i class="dot" style="background:var(--c-upd)"></i>Update</span><span><i class="dot" style="background:var(--c-fix)"></i>Fix</span></div>
+       <ul>${mods.map(m=>`<li><b>${esc(m[1])}</b>: ${esc(m[2])}<span class="tag t-${m[3]}">${m[3]}</span></li>`).join("")}</ul>`
+    : `<ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+  return `<details class="site" id="site-${i}"><summary><span class="badge b-${s.kind}">${s.count}</span><span class="sname"><b>${esc(s.name)}</b><small>${KIND[s.kind]} · ${esc(s.note)} · ${s.count} ${s.count===1?"post":"posts"}</small></span><i class="chev"></i></summary><div class="body">${body}</div></details>`;
+}).join("");
+
+let modChartMade=false;
+function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function makeModChart(){
+  if(modChartMade||!window.Chart)return; modChartMade=true;
+  const games=["Dressmaker","Moon Sweepers","TCG","Graveyard Keeper 2","Schedule I","Planet Crafter"];
+  new Chart(document.getElementById("modChart"),{type:"bar",
+   data:{labels:games,datasets:[["New","--c-new"],["Update","--c-upd"],["Fix","--c-fix"]].map(([t,c])=>({label:t,data:games.map(g=>mods.filter(m=>m[1]===g&&m[3]===t).length),backgroundColor:tok(c),borderColor:tok("--panel"),borderWidth:{right:2},borderRadius:4,borderSkipped:false,barThickness:20}))},
+   options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{color:tok("--muted"),stepSize:1},grid:{color:tok("--line")}},y:{stacked:true,ticks:{color:tok("--muted")},grid:{display:false}}}}});
+}
+document.getElementById("site-0").addEventListener("toggle",e=>{if(e.target.open)makeModChart()});
+
+try{
+  const sorted=[...sites].sort((a,b)=>b.count-a.count);
+  const valueLabels={id:"valueLabels",afterDatasetsDraw(c){const ctx=c.ctx;ctx.save();ctx.font="600 13px "+tok("--f-body");ctx.fillStyle=tok("--fg");ctx.textBaseline="middle";
+    c.getDatasetMeta(0).data.forEach((bar,i)=>ctx.fillText(sorted[i].count,bar.x+8,bar.y));ctx.restore();}};
+  new Chart(document.getElementById("perSite"),{type:"bar",plugins:[valueLabels],
+   data:{labels:sorted.map(s=>s.name),datasets:[{data:sorted.map(s=>s.count),backgroundColor:sorted.map(s=>tok("--"+s.kind)),borderRadius:6,barThickness:22}]},
+   options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:28}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw} posts`}}},
+    onClick:(e,els)=>{if(!els.length)return;const i=sites.indexOf(sorted[els[0].index]);const d=document.getElementById("site-"+i);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})},
+    scales:{x:{ticks:{color:tok("--muted"),stepSize:5},grid:{color:tok("--line")},beginAtZero:true},y:{ticks:{color:tok("--fg"),font:{size:13}},grid:{display:false}}}}});
+}catch(e){}
+</script>
+
+</body>
+</html>
