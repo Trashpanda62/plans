@@ -101,9 +101,10 @@ const sites=[
  {name:"Other tester swaps",short:"Tester swaps",kind:"games",note:"Beta Circle and Google Groups",items:["Beta Circle: daily check-in on TinyJoy","Joined and installed Prismorrow for a 14-day swap"]},
  {name:"Google Play",kind:"games",note:"Closed testing",items:["Mashimals build 2308","Pocket Squadron app and version 3.8.0","Pocket Squadron: new title and store text, sent for review","Mashimals: new title and store text, sent for review","AI label set on both games' store art"]},
  {name:"Roblox",kind:"games",note:"Game updates and store art",items:["Playground Rules update v33","Click Power update v6","Playground Rules: new icon and 2 new thumbnails","Click Power: new icon and 2 new thumbnails"]},
- {name:"Pocket Squadron website",short:"Game website",kind:"games",note:"pocket-squadron.retrogaming.win",items:["Site opened to the public","Version 3.9.0: daily reward and faster first minute","100-plane Battle Royale","Discord team-up button"]},
- {name:"Mashimals website",short:"Mashimals site",kind:"games",note:"mashimals.retrogaming.win",items:["Discord team-up button"]},
- {name:"New web games",kind:"games",note:"Free browser games put online",links:true,items:["star-forge","cinder-meridian","tread-lightly","green-current","hollowmere","wickwander","wreckwake"]},
+ {name:"Pocket Squadron web",kind:"games",note:"Web version",items:["Web version opened to the public","Version 3.9.0: daily reward and faster first minute","100-plane Battle Royale","Discord team-up button"]},
+ {name:"Mashimals web",kind:"games",note:"Web version",items:["Discord team-up button"]},
+ {name:"New web games",kind:"games",note:"Free browser games put online",items:["Star Forge","Cinder Meridian","Tread Lightly","Green Current","Hollowmere","Wickwander","Wreckwake"]},
+ {name:"Apple App Store",short:"App Store",kind:"games",note:"iPhone and iPad",items:["Mashimals is approved and live"]},
  {name:"YouTube",kind:"mods",note:"Mod videos",items:["Graveyard Keeper 2 mod video","Planet Crafter mod video","BALL x PIT video, re-uploaded","Dressmaker mod showcase videos"]},
  {name:"Use It Up app",short:"Use It Up app",kind:"apps",note:"Recipe app: web and Google Play",items:["New features, privacy and support pages live","Google Play internal test is live","Google Play closed test sent for review"]}
 ];
@@ -125,7 +126,7 @@ document.getElementById("sites").innerHTML=sites.map((s,i)=>{
     ? `<div class="modchart"><canvas id="modChart" role="img" aria-label="Mod uploads by game, split into new, update and fix"></canvas></div>
        <div class="legend"><span><i class="dot" style="background:var(--c-new)"></i>New</span><span><i class="dot" style="background:var(--c-upd)"></i>Update</span><span><i class="dot" style="background:var(--c-fix)"></i>Fix</span></div>
        <ul>${mods.map(m=>`<li><b>${esc(m[1])}</b>: ${esc(m[2])}<span class="tag t-${m[3]}">${m[3]}</span></li>`).join("")}</ul>`
-    : `<ul>${s.items.map(t=>s.links?`<li><a href="https://${t}.retrogaming.win/" target="_blank" rel="noopener">${esc(t.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase()))}</a></li>`:`<li>${esc(t)}</li>`).join("")}</ul>`;
+    : `<ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
   return `<details class="site" id="site-${i}"><summary><span class="badge b-${s.kind}">${s.count}</span><span class="sname"><b>${esc(s.name)}</b><small>${KIND[s.kind]} · ${esc(s.note)} · ${s.count} ${s.count===1?"post":"posts"}</small></span><i class="chev"></i></summary><div class="body">${body}</div></details>`;
 }).join("");
 
