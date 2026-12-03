@@ -117,7 +117,7 @@ document.getElementById("tiles").innerHTML=[
  ["games","Games",sum("games"),`on ${nsites("games")} sites`],
  ["books","Books",sum("books"),`on ${nsites("books")} sites`],
  ["mods","Mods",sum("mods"),`on ${nsites("mods")} sites`],
- ["apps","Apps",sum("apps"),`on ${nsites("apps")} card`]
+ ["apps","Apps",sum("apps"),"Use It Up"]
 ].map(([d,k,v,n])=>`<div class="tile"><div class="k"><i class="dot d-${d}"></i>${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
 
 document.getElementById("sites").innerHTML=sites.map((s,i)=>{
