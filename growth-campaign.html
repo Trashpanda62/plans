@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dead Internet Studios: Growth Campaign, Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--fg:#151d27;--muted:#5b6574;--line:#dce1e8;--accent:#2f62c9;--ps:#d9622b;--mm:#2f9e6b;--warn:#b7791f;--steve:#7a3fc4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:30px;font-weight:800}
+h2{font-size:21px;margin:38px 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:20px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font:700 24px Archivo,sans-serif}
+.tile span{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef1f6;font-weight:600;font-size:13px;color:#33404f}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;margin-right:4px;white-space:nowrap}
+.me{background:#e3ecfb;color:#1f4aa0}
+.steve{background:#efe5fa;color:var(--steve)}
+.ps{background:#fbe7dc;color:#a8461a}
+.mm{background:#dcf2e7;color:#1f7550}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:3px 0}
+.note{border:1px solid #ecd9a8;background:#fff8e8;padding:10px 14px;border-radius:6px;margin:12px 0}
+.week .when{display:inline-block;background:#e3ecfb;color:#1f4aa0;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:6px;margin-bottom:8px}
+.scroll{overflow-x:auto}
+footer{color:var(--muted);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Growth campaign: Dec 7, 2026 to Jan 3, 2027</h1>
+<p class="sub">Dead Internet Studios. Games: <span class="tag ps">Pocket Squadron</span> <span class="tag mm">Mashimals</span>. Channels: short video, YouTube, Bluesky, Facebook, Instagram, Reddit, Discord. No paid ads. Made Dec 3, 2026.</p>
+
+<div class="tiles">
+  <div class="tile"><b>23</b><span>tracked players today (PS 15, Mashimals 8)</span></div>
+  <div class="tile"><b>14</b><span>clips going out Dec 3 to Dec 6, on 5 sites</span></div>
+  <div class="tile"><b>1,000</b><span>goal: tracked players by Jan 3</span></div>
+  <div class="tile"><b>25%</b><span>goal: day-1 return rate (D1) for the best source</span></div>
+  <div class="tile"><b>12 + 12</b><span>goal: Play testers per game, 14 days in a row</span></div>
+</div>
+
+<h2>The idea in one paragraph</h2>
+<div class="card">
+<p>Short clips are the engine. Each clip is real gameplay with a hook in the first second. They go out every day on YouTube Shorts, TikTok, Reels, Facebook and Bluesky. Every clip and post carries its own tagged link, so the game servers show which post brought which player and whether they came back. Reddit and Discord turn viewers into players and players into regulars. Every Monday we read the numbers, cut what does not work, and make more of what does. We judge each source by D1 and D7 (players who come back on day 1 and day 7), not by views.</p>
+</div>
+
+<h2>Goals and how we measure them</h2>
+<div class="scroll"><table>
+<tr><th>Goal by Jan 3</th><th>Where the number comes from</th></tr>
+<tr><td>1,000 tracked players across both games</td><td>Game servers: <code>/api/stats</code> (PS) and <code>/api/sources</code> (Mashimals) feed the Metrics Hub Growth tab</td></tr>
+<tr><td>D1 of 25% or more for the best two sources</td><td>Same endpoints, per source. Only trust a rate with 20+ eligible players</td></tr>
+<tr><td>12 opted-in Play testers per game for 14 days: this unlocks Play production</td><td>Play Console, Testing</td></tr>
+<tr><td>250 Discord members, 20 active each week</td><td>Discord server insights</td></tr>
+<tr><td>2,000 followers across the short-video sites</td><td>Metrics Hub clip stats (YouTube API, TikTok, Meta, Bluesky)</td></tr>
+<tr><td>Coverage from 3 creators (videos, streams or articles)</td><td>Creator list: <code>mix-and-maul/docs/outreach/influencers.csv</code>, send status column</td></tr>
+</table></div>
+
+<h2>Channel playbook</h2>
+<div class="grid2">
+
+<div class="card">
+<h3>Short video: Shorts, TikTok, Reels, Facebook Reels</h3>
+<ul>
+<li>2 clips a day: 11:00 and 19:00 CT. The same clip goes to all 4 sites at once.</li>
+<li>New batch of 14 every week, made by the clip bot (<code>make-clips.mjs --tag w51</code>, w52...). Each batch is a new game played, so clips never repeat.</li>
+<li>Test 3 hook styles each week: challenge ("zero parts, one boss"), number ("64 planes"), fail ("the kraken took everything"). Keep the style with the best 3-second hold.</li>
+<li>Link: pinned comment and description on YouTube. "Link in bio" on TikTok and Instagram, with the bio link changed each week.</li>
+<li>Kill rule: if a hook style is under 300 views after 48 hours twice, drop it.</li>
+</ul>
+<p><span class="tag me">Me</span> make, schedule, track. <span class="tag steve">Steve</span> approves each weekly contact sheet (one look, one tap).</p>
+</div>
+
+<div class="card">
+<h3>YouTube long-form</h3>
+<ul>
+<li>1 video a week, 3 to 6 minutes: one full boss fight or a Battle Royale win, with narration (the George nature-doc voice).</li>
+<li>Week 2: a 60-second trailer for each game. It becomes the channel trailer and the link in every Short.</li>
+<li>Shorts link to the long video ("related video"), so short viewers find the full fight.</li>
+<li>Set the channel picture (Chrome's Google login cannot reach the channel).</li>
+</ul>
+<p><span class="tag me">Me</span> make and upload. <span class="tag steve">Steve</span> sets the channel picture once.</p>
+</div>
+
+<div class="card">
+<h3>Bluesky</h3>
+<ul>
+<li>1 clip a day (the scheduled task already posts each clip).</li>
+<li>Saturday: one #ScreenshotSaturday post. Wednesday: one #IndieDev post about how something was made (a sprite, the clip bot, Battle Royale bots).</li>
+<li>Reply to 5 other indie devs a day under the same tags. Bluesky grows from replies, not from posting alone.</li>
+</ul>
+<p><span class="tag me">Me</span> posts and replies, through Chrome.</p>
+</div>
+
+<div class="card">
+<h3>Facebook Page and groups</h3>
+<ul>
+<li>The Page gets every clip (Business Suite, already set up).</li>
+<li>Groups bring players: mobile-game, retro shooter, co-op and roguelite groups. Most groups need a personal profile and admin approval.</li>
+<li>2 groups a week, one post each, link in the first comment when the group bans links in posts.</li>
+</ul>
+<p><span class="tag me">Me</span> find groups, write each post. <span class="tag steve">Steve</span> joins the groups and posts (personal profile).</p>
+</div>
+
+<div class="card">
+<h3>Instagram</h3>
+<ul>
+<li>Reels come from the same clip queue.</li>
+<li>Stories: 1 a day, a still or 5-second loop with a poll ("goat arm or pig legs?"). Polls raise reach for free.</li>
+<li>Carousel once a week: "6 bosses in Pocket Squadron" or "the ugliest Mashimals builds".</li>
+</ul>
+<p><span class="tag me">Me</span> posts all of it through Business Suite.</p>
+</div>
+
+<div class="card">
+<h3>Reddit</h3>
+<ul>
+<li>2 posts a week, never the same text twice. Each post leads with a clip and a real number, with its own tagged link.</li>
+<li>Already posted, never repost: r/AndroidClosedTesting, r/playmygame, r/roguelites, r/betatests.</li>
+<li>Next, in order: r/WebGames (PS), r/IndieGaming (Mashimals clip), r/coopgames (both, co-op angle), r/WebGames (Mashimals, a week later), r/shmups (PS, only after a few weeks of comments), r/AndroidGaming [DEV] (only after Play production).</li>
+<li>Comment in each community for a few days before the post. Answer every reply in the first 2 hours.</li>
+</ul>
+<p><span class="tag me">Me</span> write each post with its rule check. <span class="tag steve">Steve</span> pastes and posts (Chrome blocks reddit.com for me).</p>
+</div>
+
+<div class="card">
+<h3>Discord: our server</h3>
+<ul>
+<li>Friday Battle Royale night, 8 PM CT: one ping to the Pocket Squadron role, the winner gets a "Sky Ace" role for the week.</li>
+<li>Weekly Boss Rush board for PS and a fastest-Lorraine board for Mashimals. Players post a screenshot, top 3 get a role.</li>
+<li>A #clips channel with every new clip, so members can share them.</li>
+<li>Update posts in #announcements for each release, short.</li>
+<li>The invite link goes in every video description, the Bluesky bio and each game's "Find Players" button (already in both games).</li>
+</ul>
+<p><span class="tag me">Me</span> run the posts, roles and boards.</p>
+</div>
+
+<div class="card">
+<h3>Discord: other servers, listing sites and creators</h3>
+<ul>
+<li>Other servers: self-promo channels only, 2 a week, never DMs.</li>
+<li>Listing sites (permanent search traffic): itch.io, Game Jolt, IndieDB, Newgrounds for both games. CrazyGames for Mashimals (the portal build exists).</li>
+<li>Creators: 10 emails a week from the list of 99 (small channels first: 1K to 50K subscribers reply more). Each email holds a tagged link and one clip.</li>
+</ul>
+<p><span class="tag me">Me</span> make the listing pages and draft the emails. <span class="tag steve">Steve</span> approves sending (studio Gmail).</p>
+</div>
+
+</div>
+
+<h2>Week by week</h2>
+
+<div class="card week">
+<div class="when">Now to Dec 6: in flight</div>
+<h3>First clip wave and baseline</h3>
+<ul>
+<li>14 clips go out on 5 sites, 6 hours apart (scheduled, nothing to do).</li>
+<li>Read each clip's views at 48 hours. These are the baseline for every later week.</li>
+<li>Make batch w50 (14 clips) on Dec 4 and 5. Steve sees the contact sheet on Dec 6.</li>
+</ul>
+</div>
+
+<div class="card week">
+<div class="when">Week 1: Dec 7 to 13</div>
+<h3>Set up and recruit testers</h3>
+<ul>
+<li>Clips: 2 a day starts (batch w50).</li>
+<li>Tester drive for both games: Reddit swap communities, Discord, the tester-swap apps. Aim for 15 to 20 real testers each, so 12 stay for 14 days.</li>
+<li>Discord: #clips channel, first Friday BR night (Dec 12), boards open.</li>
+<li>Listings: itch.io and Game Jolt pages for both games.</li>
+<li>Reddit: r/WebGames (PS), r/IndieGaming (Mashimals).</li>
+<li>Creators: first 10 emails.</li>
+</ul>
+</div>
+
+<div class="card week">
+<div class="when">Week 2: Dec 14 to 20</div>
+<h3>Volume</h3>
+<ul>
+<li>Trailers for both games, set as channel trailers.</li>
+<li>Clips: batch w51. Drop the weakest hook style.</li>
+<li>Listings: IndieDB, Newgrounds, CrazyGames.</li>
+<li>Reddit: r/coopgames (both). Facebook groups: first 2 posts.</li>
+<li>Creators: next 10 emails, follow-ups to week 1.</li>
+<li>First Monday review (Dec 15): source table, D1 by source, cut list.</li>
+</ul>
+</div>
+
+<div class="card week">
+<div class="when">Week 3: Dec 21 to 27</div>
+<h3>Holiday push</h3>
+<ul>
+<li>School break: more people play on phones and with family. Lead with co-op: "play with your cousins on one link".</li>
+<li>Winter event in both games: a snow skin in PS and a holiday hat part in Mashimals. Clips and posts show the event.</li>
+<li>Discord: Holiday Battle Royale night (Dec 26) and a week-long Boss Rush contest.</li>
+<li>Reddit: r/WebGames (Mashimals). Facebook groups: 2 more.</li>
+</ul>
+</div>
+
+<div class="card week">
+<div class="when">Week 4: Dec 28 to Jan 3</div>
+<h3>Double down</h3>
+<ul>
+<li>Move effort to the two sources with the best D1 and D7. Halve the rest.</li>
+<li>"Year one" recap post on every channel: real numbers, best clip, thanks to players.</li>
+<li>If 12 testers stayed 14 days: apply for Play production for that game, then post on r/AndroidGaming [DEV].</li>
+<li>Write the January plan from the numbers.</li>
+</ul>
+</div>
+
+<h2>Daily rhythm</h2>
+<div class="scroll"><table>
+<tr><th>Time (CT)</th><th>What</th><th>Who</th></tr>
+<tr><td>11:00</td><td>Clip 1 on Shorts, TikTok, Reels, Facebook, Bluesky</td><td><span class="tag me">Me</span> scheduled</td></tr>
+<tr><td>13:00</td><td>Instagram Story with a poll. Bluesky replies.</td><td><span class="tag me">Me</span></td></tr>
+<tr><td>19:00</td><td>Clip 2 on all sites</td><td><span class="tag me">Me</span> scheduled</td></tr>
+<tr><td>21:00</td><td>Answer comments on all sites and in Discord</td><td><span class="tag me">Me</span></td></tr>
+<tr><td>Tue and Thu, 8 to 10</td><td>Reddit post (best time for US players)</td><td><span class="tag steve">Steve</span> posts my draft</td></tr>
+<tr><td>Mon, 8:00</td><td>Weekly review page: sources, D1/D7, clip views, what to cut</td><td><span class="tag me">Me</span> writes, <span class="tag steve">Steve</span> reads</td></tr>
+</table></div>
+
+<h2>Steve's part, all in one place</h2>
+<div class="card">
+<ul>
+<li>Once a week: approve the clip contact sheet (one tap).</li>
+<li>Twice a week: post the Reddit draft I hand you (about 5 minutes each).</li>
+<li>Twice a week: post in 2 Facebook groups from your profile.</li>
+<li>Once a week: approve the 10 creator emails before they go.</li>
+<li>Once: set the YouTube channel picture.</li>
+</ul>
+<p>Everything else runs on my side.</p>
+</div>
+
+<h2>Rules that stay in force</h2>
+<div class="card">
+<ul>
+<li>No paid ads. No bought followers, no fake testers, no vote-asking, no alt accounts.</li>
+<li>Never post game clips to @tapestry.acres (Dani's farm TikTok).</li>
+<li>Mashimals: web link only until Play production is open and the Steam page is public.</li>
+<li>One tagged link per post and site. Never reuse a link, or the numbers mix.</li>
+<li>Each community's rule is read on posting day. If a rule is unclear, message the mods first.</li>
+<li>Captions only claim what the clip shows.</li>
+</ul>
+</div>
+
+<div class="note"><b>Risks.</b> Reddit removals: one removed post can cost a ban, so read the rules every time. TikTok can hold reach low on a new account in the first weeks: keep posting, judge it after week 2. The Play tester count can fall below 12 before day 14: recruit 15 to 20.</div>
+
+<footer>Dead Internet Studios growth plan. Source data: Metrics Hub Growth and Clips tabs, growth-clips/schedule.json, each game's docs/growth and docs/outreach folders.</footer>
+</main>
+</body>
+</html>
